@@ -1,0 +1,5 @@
+{"time": "2026-12-24 14:49:08", "id": "615470050", "world": "offline", "step": 1, "skill": "pick", "arg": "yellow", "ok": false, "code": "grasp_failed", "hand": "空的"}
+{"time": "2026-12-24 14:49:09", "id": "615470050", "world": "offline", "step": 2, "skill": "pick", "arg": "yellow", "ok": true, "code": "ok", "hand": "拿著"}
+{"time": "2026-12-24 14:49:09", "id": "615470050", "world": "offline", "step": 3, "skill": "place", "arg": "fixture", "ok": true, "code": "ok", "hand": "空的"}
+{"time": "2026-12-24 14:49:09", "id": "615470050", "world": "offline", "step": 4, "skill": "pick", "arg": "blue", "ok": true, "code": "ok", "hand": "拿著"}
+{"time": "2026-12-24 14:49:10", "id": "615470050", "world": "offline", "step": 5, "skill": "place", "arg": "tray", "ok": true, "code": "ok", "hand": "空的"}

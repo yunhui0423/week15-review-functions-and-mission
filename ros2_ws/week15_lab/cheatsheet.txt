@@ -1,0 +1,44 @@
+第十五週 總複習與現場實作：指令小抄
+==================================================
+三個終端都要：docker exec -it motor-week03 bash
+              source ~/ros2_ws/install/setup.bash        ROS_DOMAIN_ID 要相同
+
+放套件        cp -r ~/ros2_ws/week15_lab/arm_review ~/ros2_ws/src/     （只做一次！再 cp 會蓋掉你寫的）
+              cd ~/ros2_ws && colcon build --symlink-install --packages-select arm_review
+              source install/setup.bash
+課前檢查      bash ~/ros2_ws/week15_lab/check_week15.sh moveit      （沒有 ROS：offline）
+終端 1        ros2 launch my_panda_moveit_config demo.launch.py
+終端 2        ros2 launch arm_embodied embodied.launch.py
+重置          ros2 service call /wrist_camera/reset std_srvs/srv/Trigger
+
+實作 1 收尾   ros2 run arm_embodied policy_train                    （還沒有 policy.npz 的人）
+              ros2 run arm_embodied policy_run --ros-args -p target:=yellow -p nudge_at:=3 -p execute:=4   （1、8 各一次）
+              ros2 run arm_embodied policy_run --ros-args -p world:=moveit -p target:=yellow \
+                  -p nudge_at:=3 -p grasp:=true -p place:=tray
+實作 2 體檢   ros2 node list
+              ros2 topic info /joint_states ； ros2 topic hz /joint_states
+              ros2 service call /wrist_camera/nudge std_srvs/srv/Trigger
+              ros2 action list -t
+              ros2 control list_controllers
+              ros2 run tf2_ros tf2_echo panda_link0 panda_hand
+              ros2 run arm_review system_check                        （自動體檢，最後對答案；item:=5 只看一項）
+實作 3        改 ~/ros2_ws/src/arm_review/arm_review/student.py 的 ①②③
+              ros2 run arm_review review_check --ros-args -p part:=A
+實作 4        改 ④⑤     ros2 run arm_review review_check --ros-args -p part:=B
+一次一個      ros2 run arm_review review_check --ros-args -p part:=1      （1～6）
+現場作業      改 ⑥       ros2 run arm_review review_check --ros-args -p part:=C
+              ros2 run arm_review mission_run --ros-args -p id:=你的學號 -p show:=true
+              ros2 run arm_review mission_run --ros-args -p id:=你的學號
+              ros2 run arm_review mission_run --ros-args -p id:=你的學號 -p world:=moveit
+
+沒有 ROS      bash run_offline.sh review_check -p part:=A
+              bash run_offline.sh mission_run -p id:=你的學號
+
+公式與參考（頁碼＝講義右下角的數字；程式在 ~/ros2_ws/src）
+--------------------------------------------------
+① u = x*寬/1000、v = y*高/1000              第13週 43、46   arm_vlm/grounding.py       from_relative
+② X = (u-cx)*Z/fx、Y = (v-cy)*Z/fy          第9週 26、28    arm_vision/camera_model.py deproject
+③ p_base = T_base_hand @ T_hand_cam @ p_cam 第12週 80       arm_frames/frames_math.py  transform_points
+④ 步長 <= 0.04；路徑點 = hand + cumsum      第14週 97       arm_embodied/action_guard.py
+⑤ 手上有東西就放；沒有就夾；都完成就 done   第14週 41       arm_embodied/agent.py      rule_plan
+⑥ 四種不確定或連續 3 次就停；其他再試       第14週 32、46   arm_embodied/skills.py     FATAL
